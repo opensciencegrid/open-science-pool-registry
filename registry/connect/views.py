@@ -42,6 +42,7 @@ def docker():
         docker_image = "osg-htc/open-science-pool-registry:25-release"
         return {source: "mkdir -p tokens && " +
                 "docker run --rm -v $PWD/tokens:/etc/condor/tokens.d" +
+                " --pull=always" +
                 f" {docker_registry}/{docker_image}" +
                 f" register.py --local-dir $PWD/tokens --host {source} {scope_opts}"
                 for source in sources}
